@@ -61,7 +61,7 @@ h2{font-family:var(--display);font-weight:800;font-size:27px;line-height:1.25;te
 #intro p{position:absolute;left:0;right:0;margin:0;text-align:center;opacity:0;transition:opacity .45s ease;font-family:var(--display);padding:0 20px;pointer-events:none}
 #intro .say{top:36%;font-size:21px;font-weight:600;line-height:1.9;letter-spacing:.04em}
 #intro .left{top:calc(14px + env(safe-area-inset-top,0px));font-size:14px;font-weight:600;letter-spacing:.1em;color:#ff9db2}
-#intro .hint{bottom:17%;font-size:17px;font-weight:600;letter-spacing:.08em;animation:hintPulse 1.5s ease-in-out infinite}
+#intro .hint{bottom:11%;text-shadow:0 2px 10px #150d16,0 0 4px #150d16;font-size:17px;font-weight:600;letter-spacing:.08em;animation:hintPulse 1.5s ease-in-out infinite}
 @keyframes hintPulse{50%{transform:scale(1.06);color:#ffd9e2}}
 #intro .name{top:42%;transform:translateY(-50%);font-weight:800;line-height:1;color:#ffd9e2;text-shadow:0 0 22px rgba(255,117,146,.55)}
 #intro .pre{top:calc(42% - 118px);font-size:15px;letter-spacing:.3em;text-indent:.3em;color:#ff9db2}
@@ -338,16 +338,32 @@ h2{font-family:var(--display);font-weight:800;font-size:27px;line-height:1.25;te
 (function(){
   var ov=document.getElementById('intro'), cv=ov.querySelector('canvas'), ctx=cv.getContext('2d');
   var nameEl=document.getElementById('introName'), leftEl=document.getElementById('introLeft'), killEl=document.getElementById('introKill'), skipEl=document.getElementById('introSkip');
+  var CENTER=7;   /* 앞의 7장은 가운데에 쌓이고, 나머지는 양옆에서 밀려 들어온다 */
   var ITEMS=[   /* 알림창 내용은 여기서 바꿉니다. k: sys 파랑, warn 빨강, msg 초록 / n: 베었을 때 뜨는 이름 */
     {k:'sys', t:'나이스',        a:'성적 처리 마감',          b:'12. 24.(목)까지',        n:'성적 처리'},
     {k:'warn',t:'알림',          a:'세특 마감 D-1',           b:'미입력 12건',            n:'세특'},
     {k:'msg', t:'문자 · 학부모', a:'우리 애 화장 왜 잡아요?', b:'방금',                   n:'학부모 문자'},
     {k:'warn',t:'생활안전부',    a:'학폭 신고 접수',          b:'사안 조사 · 보고서 작성', n:'학폭 사안'},
     {k:'sys', t:'교무실',        a:'교권 상황 발생',          b:'경위서 제출 요망',       n:'교권 상황'},
-    {k:'msg', t:'메신저',        a:'생활지도 요청',           b:'3층 복도로 와 주세요',   n:'생활지도'}];
+    {k:'msg', t:'메신저',        a:'생활지도 요청',           b:'3층 복도로 와 주세요',   n:'생활지도'},
+    {k:'warn',t:'공문',          a:'[긴급] 오늘 중 제출',     b:'자료 집계',              n:'긴급 공문'},
+    {k:'warn',t:'연수',          a:'의무연수 미이수 3건',     b:'12. 31.까지',            n:'의무연수'},
+    {k:'warn',t:'행정실',        a:'예산 잔액 집행',          b:'오늘까지',               n:'예산 집행'},
+    {k:'msg', t:'메신저 · 교감 선생님', a:'선생님, 잠깐 볼까요?', b:'방금',               n:'호출'},
+    {k:'sys', t:'교무부',        a:'생기부 점검 3차',         b:'오탈자 37건',            n:'생기부 점검'},
+    {k:'warn',t:'나이스',        a:'행발 마감',               b:'미입력 8명',             n:'행발'},
+    {k:'msg', t:'문자 · 학생',   a:'쌤, 수행 점수 올려 주세요', b:'방금',                 n:'점수 민원'},
+    {k:'sys', t:'나이스',        a:'창체 누가기록',           b:'동아리 미입력',          n:'창체'},
+    {k:'warn',t:'평가계',        a:'성적 이의신청 접수',      b:'1건 · 확인 요망',        n:'이의신청'},
+    {k:'msg', t:'전화',          a:'부재중 전화 3통',         b:'학부모',                 n:'부재중 전화'},
+    {k:'sys', t:'평가계',        a:'수행평가 미응시자',       b:'처리 요망',              n:'미응시자'},
+    {k:'sys', t:'교무부',        a:'업무분장 희망서',         b:'제출 요망',              n:'업무분장'},
+    {k:'msg', t:'메신저',        a:'전 교직원 필독',          b:'읽지 않음 14',           n:'필독 메신저'},
+    {k:'sys', t:'교무부',        a:'교원평가 · 다면평가',     b:'자료 제출',              n:'다면평가'},
+    {k:'sys', t:'교무부',        a:'반편성 자료 제출',        b:'금주 중',                n:'반편성'}];
   var COL=['#ff7592','#e8436a','#ffc2cf','#fff0f3','#c2274b','#ff9db2'];
   var W,H,D=Math.min(window.devicePixelRatio||1,2), ground, raf=0, running=false, seen=false;
-  var ghosts=[],petals=[],slashes=[],pops=[],draw=null,phase='',tPhase=0,now=0,last=0,killed=0,lastKill=0,lastInput=0,flash=0,formAt=0,shake=-1e9,ult=false,ultAt=-1e9;
+  var ghosts=[],petals=[],slashes=[],pops=[],draw=null,phase='',tPhase=0,now=0,last=0,killed=0,lastKill=0,lastInput=0,flash=0,formAt=0,shake=-1e9,ult=false,ultAt=-1e9,shown=0;
   /* 진동: 안드로이드는 navigator.vibrate, 아이폰은 숨긴 스위치를 눌러 탭틱을 울리는 우회(iOS 17.4 이상에서만) */
   var hl=null;
   function tick(){ try{ if(!hl){ hl=document.createElement('label'); hl.style.display='none'; var i=document.createElement('input'); i.type='checkbox'; i.setAttribute('switch',''); hl.appendChild(i); document.body.appendChild(hl) } hl.click() }catch(e){} }
@@ -362,10 +378,11 @@ h2{font-family:var(--display);font-weight:800;font-size:27px;line-height:1.25;te
     ctx.beginPath(); ctx.moveTo(0,-s); ctx.quadraticCurveTo(s*.95,-s*.15,0,s); ctx.quadraticCurveTo(-s*.95,-s*.15,0,-s); ctx.fill(); ctx.restore() }
 
   function spawnGhosts(){   /* 알림창이 가운데에 하나씩 겹쳐 쌓인다 */
-    var dx=[-.07,.06,-.04,.08,-.06,.05], n=ITEMS.length, k=Math.min(W*.7,280)/190, step=Math.min(48*k+2,(H*.72-70*k)/(n-1)), total=(n-1)*step+70*k, y0=H*.44-total/2+35*k;   /* 제목과 첫 줄이 가려지지 않을 만큼만 겹침 */
-    ghosts=ITEMS.map(function(it,i){ var x=W/2+dx[i%dx.length]*W, y=y0+i*step;
-      return {x:x,y:y,ww:190,hh:70,k:k,tilt:(i%2?1:-1)*rnd(.01,.035),r:190*k*.36,it:it,label:it.n,alive:true,born:now+i*210,w:rnd(0,6.28),die:0,ang:0,cx:x,cy:y,kat:0,kang:0}});
-    killed=0; leftEl.textContent='밀린 알림 '+ghosts.length;
+    var dx=[-.07,.06,-.04,.08,-.06,.05,-.03], n=CENTER, k=Math.min(W*.7,280)/190, step=Math.min(48*k+2,(H*.66-70*k)/(n-1)), total=(n-1)*step+70*k, y0=H*.42-total/2+35*k;
+    ghosts=ITEMS.map(function(it,i){ var side=i>=CENTER, j=i-CENTER, x=side?W*(.5+rnd(-.17,.17)):W/2+dx[i]*W, y=side?H*(.14+((j*5)%9)/9*.56+rnd(-.02,.02)):y0+i*step;
+      return {x:x,y:y,ww:190,hh:70,k:k,tilt:(i%2?1:-1)*rnd(.01,side?.07:.035),r:190*k*.36,it:it,label:it.n,alive:true,side:side,from:side?(j%2?W*1.7:-W*.7):x,
+        born:side?now+CENTER*210+500+j*420:now+i*210,w:rnd(0,6.28),die:0,ang:0,cx:x,cy:y,kat:0,kang:0}});
+    killed=0; shown=0; leftEl.textContent='밀린 알림 0';
   }
   function rr(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath() }
   var BAR={sys:'#3b5bdb',warn:'#e03131',msg:'#2f9e44'};
@@ -377,24 +394,26 @@ h2{font-family:var(--display);font-weight:800;font-size:27px;line-height:1.25;te
     ctx.textAlign='left'; ctx.fillStyle='#1d1a2b'; ctx.font='700 14px '+B; ctx.fillText(it.a,x+12,y+38,w-24);
     ctx.fillStyle='#625c70'; ctx.font='500 12px '+B; ctx.fillText(it.b,x+12,y+56,w-24);
   }
-  function drawGhosts(){
+  function drawGhosts(){ var cnt=0;
     for(var i=0;i<ghosts.length;i++){ var g=ghosts[i];
-      if(g.alive){ var a=Math.max(0,Math.min(1,(now-g.born)/220)); if(a<=0) continue;
-        var gx=g.x+Math.sin(now/900+g.w)*2.5, gy=g.y+Math.sin(now/650+g.w*2)*2.5, z=(.6+.4*a+(a<1?.16*Math.sin(a*Math.PI):0))*g.k; g.cx=gx; g.cy=gy;
+      if(g.alive){ var a=Math.max(0,Math.min(1,(now-g.born)/220)); if(now<g.born) continue; cnt++;
+        var sl=g.side?Math.min(1,(now-g.born)/360):1, se=1-Math.pow(1-sl,3)+(sl<1?.09*Math.sin(sl*Math.PI):0); if(g.side) a=1;
+        var gx=g.from+(g.x-g.from)*se+Math.sin(now/900+g.w)*2.5, gy=g.y+Math.sin(now/650+g.w*2)*2.5, z=(.6+.4*a+(a<1?.16*Math.sin(a*Math.PI):0))*g.k; g.cx=gx; g.cy=gy;
         ctx.save(); ctx.translate(gx,gy); ctx.rotate(g.tilt); ctx.scale(z,z); winShape(g,a); ctx.restore();
       } else if(now-g.die<380){ var p=(now-g.die)/380;
         for(var sg=-1;sg<=1;sg+=2){ ctx.save(); ctx.translate(g.cx,g.cy); ctx.rotate(g.ang); ctx.beginPath(); var R=g.ww*g.k; ctx.rect(-R,sg<0?-R:0,2*R,R); ctx.clip(); ctx.translate(-p*g.r*.5*sg,sg*p*g.r*.9); ctx.rotate(-g.ang+g.tilt); ctx.scale(g.k,g.k); winShape(g,1-p); ctx.restore() }
       }
     }
+    if(!ult&&cnt!==shown){ shown=cnt; leftEl.textContent='밀린 알림 '+cnt }
   }
   function kill(g,ang){ g.alive=false; g.die=now; g.ang=ang; killed++; lastKill=now; var nx=-Math.sin(ang), ny=Math.cos(ang);
-    for(var k=0;k<46;k++){ var sd=Math.random()<.5?-1:1, f=rnd(1,7), al=rnd(-3,3); petals.push(petal(g.cx+rnd(-g.r,g.r)*1.2,g.cy+rnd(-g.r,g.r)*.4,nx*sd*f+Math.cos(ang)*al,ny*sd*f+Math.sin(ang)*al-rnd(0,3))) }
-    pops.push({x:g.cx,y:g.cy-g.hh*g.k/2,t:now,s:g.label+' 타파!'}); buzz(18); leftEl.textContent=killed<ghosts.length?'밀린 알림 '+(ghosts.length-killed):'밀린 알림 0'; flash=now; shake=now;
+    for(var k=0,pn=Math.max(16,Math.round(430/ghosts.length));k<pn;k++){ var sd=Math.random()<.5?-1:1, f=rnd(1,7), al=rnd(-3,3); petals.push(petal(g.cx+rnd(-g.r,g.r)*1.2,g.cy+rnd(-g.r,g.r)*.4,nx*sd*f+Math.cos(ang)*al,ny*sd*f+Math.sin(ang)*al-rnd(0,3))) }
+    pops.push({x:g.cx,y:g.cy-g.hh*g.k/2,t:now,s:g.label+' 타파!'}); buzz(18); leftEl.textContent='밀린 알림 '+(ghosts.length-killed); flash=now; shake=now;
   }
 
   function addSlash(pts,delay){ var len=[0]; for(var i=1;i<pts.length;i++) len.push(len[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])); slashes.push({p:pts,len:len,L:len[len.length-1],fire:now+delay,done:false}) }
   function fire(s){ s.done=true;
-    if(phase==='fight'&&!ult){ ult=true; ultAt=now;            /* 한 번 그으면 큰 기술: 검기가 사방으로 번지며 전부 벤다 */
+    if(phase==='fight'&&!ult){ ult=true; ultAt=now; ghosts=ghosts.filter(function(g){return g.born<=now}); if(!ghosts.length){ ult=false; return }            /* 한 번 그으면 큰 기술: 검기가 사방으로 번지며 전부 벤다 */
       var m=at(s,s.L/2), e0=s.p[0], e1=s.p[s.p.length-1], base=Math.atan2(e1[1]-e0[1],e1[0]-e0[0]), far=Math.max(W,H)*.8;
       ghosts.forEach(function(g){ if(!g.alive) return; g.kat=now+70+Math.hypot(g.cx-m[0],g.cy-m[1])*.9; g.kang=base+rnd(-.7,.7) });
       for(var i=0;i<5;i++){ var g=ghosts[Math.floor(Math.random()*ghosts.length)], an=base+rnd(.5,2.6), c=Math.cos(an), sn=Math.sin(an);
@@ -434,7 +453,7 @@ h2{font-family:var(--display);font-weight:800;font-size:27px;line-height:1.25;te
     if(phase==='fight'){ stage(ult?2.5:2);
       for(var gi=0;gi<ghosts.length;gi++){ var gg=ghosts[gi]; if(gg.alive&&gg.kat&&now>=gg.kat) kill(gg,gg.kang) }
       if(killed>=ghosts.length&&now-lastKill>1350) toForm();
-      else if(!ult&&!draw&&!slashes.length&&(now-lastInput>6500||now-tPhase>22000)) auto();
+      else if(!ult&&!draw&&!slashes.length&&(now-lastInput>11500||now-tPhase>26000)) auto();
     }
     if(phase==='form'){ var f=now-formAt; stage(f<2350?2.5:f<2750?3:4); if(f>7600){ finish(); return } }
     ctx.save(); var sk=now-shake; if(sk<190){ var am=8*(1-sk/190); ctx.translate(rnd(-am,am),rnd(-am,am)) }
