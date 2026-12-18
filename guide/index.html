@@ -17,7 +17,7 @@
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;display:flex;flex-direction:column;-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:anywhere}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;display:flex;flex-direction:column;-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:break-word}
 h1,h2,p,ul,ol{margin:0;padding:0}
 ul,ol{list-style:none}
 .num{font-family:var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
@@ -50,6 +50,7 @@ h2{font-family:var(--display);font-weight:800;font-size:27px;line-height:1.25;te
 .rows em{font-style:normal;color:var(--muted);font-size:13.5px;display:block}
 .rows li.on .num{color:var(--accent)}
 .note{font-size:13.5px;color:var(--muted)}
+.nw{white-space:nowrap}
 </style>
 
 <style>
@@ -101,7 +102,7 @@ h2{font-family:var(--display);font-weight:800;font-size:27px;line-height:1.25;te
 <section class="page"><div class="card cover">
   <div class="tag"><span class="who">선생님 안내</span><span class="cho">비전 안내 검법 · 전 7초식</span></div>
   <h1><span>110년을 이어, 오늘 우리가 핀다</span>2026<br>매화제</h1>
-  <div class="when"><span class="num">12. 24.(목) 13:00</span><span>매화관(강당) · 전교생</span></div>
+  <div class="when"><span class="num">12. 24.(목) <span class="nw">13:00</span></span><span>매화관(강당) · 전교생</span></div>
   <ul class="three">
     <li><span class="num">1</span><span><b>수업 시간</b> · 1~3교시 운영</span></li>
     <li><span class="num">2</span><span><b>이동</b> · 강당 이동과 자리, 퇴장</span></li>
@@ -115,15 +116,15 @@ h2{font-family:var(--display);font-weight:800;font-size:27px;line-height:1.25;te
   <div class="tag"><span class="who">모든 선생님</span><span class="cho">제1초식 · 일과관통 日課貫通</span></div>
   <h2>12월 24일 하루 일과</h2>
   <ol class="rows">
-    <li><span class="num">8:20</span><span>교실 입실 완료<em>담임 시간 8:20~8:50</em></span></li>
-    <li><span class="num">9:00</span><span>1교시 정상 수업</span></li>
-    <li><span class="num">9:55</span><span>2교시 정상 수업</span></li>
-    <li><span class="num">10:50</span><span>3교시 감사 카드 쓰기</span></li>
-    <li><span class="num">11:35</span><span>카드 전달<em>15분</em></span></li>
-    <li><span class="num">11:50</span><span>점심시간<em>12:50까지</em></span></li>
-    <li class="on"><span class="num">12:40</span><span>강당 이동 시작<em>3학년부터 차례로</em></span></li>
-    <li class="on"><span class="num">13:00</span><span>매화제<em>1부 13:10 · 2부 13:55 · 마무리 15:18</em></span></li>
-    <li><span class="num">15:30</span><span>퇴장, 종례 후 하교</span></li>
+    <li><span class="num"><span class="nw">8:20</span></span><span>교실 입실 완료<em>담임 시간 <span class="nw">8:20~8:50</span></em></span></li>
+    <li><span class="num"><span class="nw">9:00</span></span><span>1교시 정상 수업</span></li>
+    <li><span class="num"><span class="nw">9:55</span></span><span>2교시 정상 수업</span></li>
+    <li><span class="num"><span class="nw">10:50</span></span><span>3교시 감사 카드 쓰기</span></li>
+    <li><span class="num"><span class="nw">11:35</span></span><span>카드 전달<em>15분</em></span></li>
+    <li><span class="num"><span class="nw">11:50</span></span><span>점심시간<em><span class="nw">12:50</span>까지</em></span></li>
+    <li class="on"><span class="num"><span class="nw">12:40</span></span><span>강당 이동 시작<em>3학년부터 차례로</em></span></li>
+    <li class="on"><span class="num"><span class="nw">13:00</span></span><span>매화제<em>1부 <span class="nw">13:10</span> · 2부 <span class="nw">13:55</span> · 마무리 <span class="nw">15:18</span></em></span></li>
+    <li><span class="num"><span class="nw">15:30</span></span><span>퇴장, 종례 후 하교</span></li>
   </ol>
 <p class="more" aria-hidden="true">↓ 아래에 더 있습니다</p></div></section>
 
@@ -131,11 +132,11 @@ h2{font-family:var(--display);font-weight:800;font-size:27px;line-height:1.25;te
 <section class="page"><div class="card">
   <div class="tag"><span class="who">교과 선생님</span><span class="cho">제2초식 · 삼교시 수성 守城</span></div>
   <h2>1~3교시는 교실에서</h2>
-  <p class="big">10:50<small>3교시, 감사 카드 쓰기</small></p>
+  <p class="big"><span class="nw">10:50</span><small>3교시, 감사 카드 쓰기</small></p>
   <ul class="pts">
-    <li><b>1·2교시는 정상 수업</b>입니다. 9:00~9:45, 9:55~10:40 (45분).</li>
+    <li><b>1·2교시는 정상 수업</b>입니다. <span class="nw">9:00~9:45</span>, <span class="nw">9:55~10:40</span> (45분).</li>
     <li><b>3교시는 그 시간 교과 선생님</b>과 함께 감사 카드를 씁니다.</li>
-    <li><b>11:35~11:50</b>에는 학생이 쓴 카드를 받을 사람에게 직접 전달합니다.</li>
+    <li><b><span class="nw">11:35~11:50</span></b>에는 학생이 쓴 카드를 받을 사람에게 직접 전달합니다.</li>
     <li>4~7교시 수업은 매화제로 운영합니다.</li>
   </ul>
 <p class="more" aria-hidden="true">↓ 아래에 더 있습니다</p></div></section>
@@ -152,12 +153,12 @@ h2{font-family:var(--display);font-weight:800;font-size:27px;line-height:1.25;te
 <section class="page"><div class="card">
   <div class="tag"><span class="who">담임 선생님</span><span class="cho">제3초식 · 시차출수 時差出手</span></div>
   <h2>강당 이동은 학년별로</h2>
-  <p class="big">12:35<small>교실 집합, 인원 확인</small></p>
+  <p class="big"><span class="nw">12:35</span><small>교실 집합, 인원 확인</small></p>
   <p class="lead">안내 방송에 따라 학년 순서대로 출발합니다.</p>
   <ol class="move">
-    <li><span class="g">3학년</span><span><span class="t">12:40 <i>출발 →</i> 12:46 <i>착석</i></span><em>1층 앞쪽 (무대 쪽)</em></span></li>
-    <li><span class="g">2학년</span><span><span class="t">12:46 <i>출발 →</i> 12:52 <i>착석</i></span><em>1층 뒤쪽 (출입구 쪽)</em></span></li>
-    <li><span class="g">1학년</span><span><span class="t">12:52 <i>출발 →</i> 13:00 <i>착석</i></span><em>2층 관람석</em></span></li>
+    <li><span class="g">3학년</span><span><span class="t"><span class="nw">12:40</span> <i>출발 →</i> <span class="nw">12:46</span> <i>착석</i></span><em>1층 앞쪽 (무대 쪽)</em></span></li>
+    <li><span class="g">2학년</span><span><span class="t"><span class="nw">12:46</span> <i>출발 →</i> <span class="nw">12:52</span> <i>착석</i></span><em>1층 뒤쪽 (출입구 쪽)</em></span></li>
+    <li><span class="g">1학년</span><span><span class="t"><span class="nw">12:52</span> <i>출발 →</i> <span class="nw">13:00</span> <i>착석</i></span><em>2층 관람석</em></span></li>
   </ol>
   <ul class="pts">
     <li>학급별로 무대를 향해 <b>남녀 한 줄씩</b> 앉습니다.</li>
@@ -227,12 +228,12 @@ h2{font-family:var(--display);font-weight:800;font-size:27px;line-height:1.25;te
 <section class="page"><div class="card">
   <div class="tag"><span class="who">담임 선생님</span><span class="cho">제6초식 · 막내 먼저 末學先出</span></div>
   <h2>퇴장도 학년별로</h2>
-  <p class="big">15:30<small>1학년부터 퇴장</small></p>
+  <p class="big"><span class="nw">15:30</span><small>1학년부터 퇴장</small></p>
   <p class="lead">가장 멀리서 본 1학년이 먼저 나갑니다.</p>
   <ol class="move">
-    <li><span class="g">1학년</span><span><span class="t">15:30</span><em>2층에서 내려와 가장 먼저</em></span></li>
-    <li><span class="g">2학년</span><span><span class="t">15:35</span><em>1학년이 출입구를 모두 나간 뒤</em></span></li>
-    <li><span class="g">3학년</span><span><span class="t">15:40</span><em>2학년이 모두 나간 뒤</em></span></li>
+    <li><span class="g">1학년</span><span><span class="t"><span class="nw">15:30</span></span><em>2층에서 내려와 가장 먼저</em></span></li>
+    <li><span class="g">2학년</span><span><span class="t"><span class="nw">15:35</span></span><em>1학년이 출입구를 모두 나간 뒤</em></span></li>
+    <li><span class="g">3학년</span><span><span class="t"><span class="nw">15:40</span></span><em>2학년이 모두 나간 뒤</em></span></li>
   </ol>
   <ul class="pts">
     <li>반 번호 순으로, <b>들어온 길 그대로</b> 교실로 돌아갑니다.</li>
@@ -320,10 +321,15 @@ h2{font-family:var(--display);font-weight:800;font-size:27px;line-height:1.25;te
   prev.addEventListener('click',function(){go(cur-1)}); next.addEventListener('click',function(){go(cur+1)});
   document.getElementById('again').addEventListener('click',function(){go(0); if(window.replayIntro) setTimeout(window.replayIntro,350)});
   document.addEventListener('keydown',function(e){ if(e.key==='ArrowRight')go(cur+1); if(e.key==='ArrowLeft')go(cur-1); });
+  /* 카드마다 화면 높이에 맞춰 글자를 키우거나 줄인다: 빈 곳이 남으면 크게, 넘치면 작게 */
+  function scale(){ pages.forEach(function(pg){ var c=pg.firstElementChild; if(c.classList.contains('cover')) return;
+    var kids=[].filter.call(c.children,function(e){return !e.classList.contains('more')}), lo=.85, hi=1.5;
+    function set(k){ kids.forEach(function(e){e.style.zoom=k}) } function ok(){ return c.scrollHeight<=c.clientHeight+1 }
+    set(hi); if(ok()) return; for(var i=0;i<7;i++){ var m=(lo+hi)/2; set(m); if(ok()) lo=m; else hi=m } set(lo) }) }
   function fit(){ pages.forEach(function(pg){var c=pg.firstElementChild; c.classList.remove('long'); c.classList.toggle('long',c.scrollHeight-c.clientHeight>6&&c.scrollTop+c.clientHeight<c.scrollHeight-6)}) }
   pages.forEach(function(pg){pg.firstElementChild.addEventListener('scroll',fit,{passive:true})});
-  addEventListener('resize',function(){fit();go(cur)}); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
-  paint(); fit();
+  addEventListener('resize',function(){scale();fit();go(cur)}); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){scale();fit()});
+  paint(); scale(); fit();
 })();
 </script>
 <script>
