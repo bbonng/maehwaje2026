@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2026 매화제 안내</title>
-<meta name="claude:search" content="대구일중 2026 매화제(12월 24일) 당일 운영을 선생님들께 알리는 안내 페이지. 일과 시정, 수업 시간, 강당 이동, 좌석, 공연 중 안전 지도, 퇴장, 비상시 대피를 카드 여덟 장으로 옆으로 넘겨 본다. 열면 손가락으로 그어 연말 악귀를 베는 무협풍 대문 놀이가 먼저 나오고, 꽃잎이 모여 매화제 글자가 된다. 휴대폰 화면에 맞춘 카드 넘김 안내장, 행사 안내 슬라이드.">
+<meta name="claude:search" content="대구일중 2026 매화제(12월 24일) 당일 운영을 선생님들께 알리는 안내 페이지. 일과 시정, 수업 시간, 강당 이동, 좌석, 공연 중 안전 지도, 퇴장, 비상시 대피를 카드 여덟 장으로 옆으로 넘겨 본다. 열면 손가락으로 그어 연말 업무 알림창을 베는 무협풍 대문 놀이가 먼저 나오고, 꽃잎이 모여 매화제 글자가 된다. 휴대폰 화면에 맞춘 카드 넘김 안내장, 행사 안내 슬라이드.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;800&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -71,14 +71,14 @@ h2{font-family:var(--display);font-weight:800;font-size:27px;line-height:1.25;te
 #introSkip{position:absolute;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));font:inherit;font-size:13px;color:#b9a6b0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 14px;cursor:pointer}
 #introSkip:focus-visible{outline:3px solid #ff7592;outline-offset:2px}
 </style>
-<div id="intro" data-s="0" aria-label="대문 놀이. 매화관에 붙은 연말 악귀를 손가락으로 한 번 그으면 큰 기술로 모두 베이고, 떨어진 꽃잎이 소용돌이치며 솟아 매화제 글자가 된다. 건너뛰기 단추로 바로 안내를 볼 수 있다.">
+<div id="intro" data-s="0" aria-label="대문 놀이. 화면에 뜬 연말 업무 알림창을 손가락으로 한 번 그으면 큰 기술로 모두 베이고, 떨어진 꽃잎이 소용돌이치며 솟아 매화제 글자가 된다. 건너뛰기 단추로 바로 안내를 볼 수 있다.">
   <canvas></canvas>
-  <p class="say">섣달 스무나흗날,<br>매화관에 연말 악귀가 들러붙었다.</p>
-  <p class="left" id="introLeft">남은 악귀 6</p>
+  <p class="say">섣달 스무나흗날,<br>매화관에 연말 업무가 들이닥쳤다.</p>
+  <p class="left" id="introLeft">밀린 알림 6</p>
   <p class="hint">손가락으로 크게 한 번 그으십시오</p>
   <p class="pre">대구일중 비전 안내 검법</p>
   <p class="name" id="introName">매화제</p>
-  <p class="post" id="introKill">일검에 악귀 6마리 타파<br>매화관 이상 무</p>
+  <p class="post" id="introKill">일검에 업무 6건 타파<br>매화관 이상 무</p>
   <p class="fine">수고하셨습니다.<br>이제 옆으로 넘기시면 됩니다.</p>
   <button id="introSkip" type="button">건너뛰기</button>
 </div>
@@ -333,12 +333,18 @@ h2{font-family:var(--display);font-weight:800;font-size:27px;line-height:1.25;te
 })();
 </script>
 <script>
-/* 대문 놀이: 손가락으로 그으면 잠시 뒤 검기가 그 자리를 지나가고, 베인 악귀는 꽃잎이 된다.
+/* 대문 놀이: 손가락으로 그으면 잠시 뒤 검기가 그 자리를 지나가고, 베인 알림창은 꽃잎이 된다.
    한 번만 그어도 큰 기술로 전부 베인다. 꽃잎은 땅에 떨어졌다가 소용돌이치며 솟아 '매화제'가 된다. 가만히 두면 알아서 베고 넘어간다. */
 (function(){
   var ov=document.getElementById('intro'), cv=ov.querySelector('canvas'), ctx=cv.getContext('2d');
   var nameEl=document.getElementById('introName'), leftEl=document.getElementById('introLeft'), killEl=document.getElementById('introKill'), skipEl=document.getElementById('introSkip');
-  var NAMES=['생기부','세특','성적 처리','상담','출결','행발'];   /* 악귀 이름은 여기서 바꿉니다 */
+  var ITEMS=[   /* 알림창 내용은 여기서 바꿉니다. k: sys 파랑, warn 빨강, msg 초록 / n: 베었을 때 뜨는 이름 */
+    {k:'sys', t:'나이스',        a:'성적 처리 마감',          b:'12. 24.(목)까지',        n:'성적 처리'},
+    {k:'warn',t:'알림',          a:'세특 마감 D-1',           b:'미입력 12건',            n:'세특'},
+    {k:'msg', t:'문자 · 학부모', a:'우리 애 화장 왜 잡아요?', b:'방금',                   n:'학부모 문자'},
+    {k:'warn',t:'생활안전부',    a:'학폭 신고 접수',          b:'사안 조사 · 보고서 작성', n:'학폭 사안'},
+    {k:'sys', t:'교무실',        a:'교권 상황 발생',          b:'경위서 제출 요망',       n:'교권 상황'},
+    {k:'msg', t:'메신저',        a:'생활지도 요청',           b:'3층 복도로 와 주세요',   n:'생활지도'}];
   var COL=['#ff7592','#e8436a','#ffc2cf','#fff0f3','#c2274b','#ff9db2'];
   var W,H,D=Math.min(window.devicePixelRatio||1,2), ground, raf=0, running=false, seen=false;
   var ghosts=[],petals=[],slashes=[],pops=[],draw=null,phase='',tPhase=0,now=0,last=0,killed=0,lastKill=0,lastInput=0,flash=0,formAt=0,shake=-1e9,ult=false,ultAt=-1e9;
@@ -356,34 +362,34 @@ h2{font-family:var(--display);font-weight:800;font-size:27px;line-height:1.25;te
     ctx.beginPath(); ctx.moveTo(0,-s); ctx.quadraticCurveTo(s*.95,-s*.15,0,s); ctx.quadraticCurveTo(-s*.95,-s*.15,0,-s); ctx.fill(); ctx.restore() }
 
   function spawnGhosts(){
-    var slot=[[.25,.21],[.74,.18],[.5,.36],[.22,.52],[.78,.5],[.5,.66]], r=Math.max(24,Math.min(W,H)*0.07);
-    ghosts=slot.map(function(s,i){return {x:s[0]*W,y:s[1]*H,r:r,label:NAMES[i],alive:true,born:now+i*110,w:rnd(0,6.28),die:0,ang:0,cx:s[0]*W,cy:s[1]*H,kat:0,kang:0}});
-    killed=0; leftEl.textContent='남은 악귀 '+ghosts.length;
+    var slot=[[.31,.16],[.67,.25],[.33,.37],[.66,.47],[.32,.58],[.65,.68]], B='"IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif';
+    ghosts=slot.map(function(s,i){ var it=ITEMS[i]; ctx.font='700 14px '+B; var w=ctx.measureText(it.a).width; ctx.font='500 12px '+B; w=Math.max(w,ctx.measureText(it.b).width,96)+30; w=Math.min(w,W*.56);
+      return {x:s[0]*W,y:s[1]*H,ww:w,hh:70,r:w*.36,it:it,label:it.n,alive:true,born:now+i*170,w:rnd(0,6.28),die:0,ang:0,cx:s[0]*W,cy:s[1]*H,kat:0,kang:0}});
+    killed=0; leftEl.textContent='밀린 알림 '+ghosts.length;
   }
-  function ghostShape(r,a){ ctx.globalAlpha=a; ctx.fillStyle='#ece6f3';
-    ctx.beginPath(); ctx.arc(0,-r*.15,r,Math.PI,0); ctx.lineTo(r,r*.85);
-    for(var i=0;i<4;i++){ var x0=r-i*r/2; ctx.quadraticCurveTo(x0-r/4,r*.85+(i%2?-1:1)*r*.3,x0-r/2,r*.85) }
-    ctx.closePath(); ctx.fill();
-    ctx.fillStyle='#150d16';
-    ctx.beginPath(); ctx.ellipse(-r*.36,-r*.12,r*.14,r*.2,0,0,6.29); ctx.ellipse(r*.36,-r*.12,r*.14,r*.2,0,0,6.29); ctx.fill();
-    ctx.strokeStyle='#150d16'; ctx.lineWidth=Math.max(2,r*.09); ctx.lineCap='round';
-    ctx.beginPath(); ctx.moveTo(-r*.6,-r*.55); ctx.lineTo(-r*.18,-r*.38); ctx.moveTo(r*.6,-r*.55); ctx.lineTo(r*.18,-r*.38); ctx.stroke();
-    ctx.beginPath(); ctx.arc(0,r*.5,r*.2,Math.PI*1.1,Math.PI*1.9); ctx.stroke();
+  function rr(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath() }
+  var BAR={sys:'#3b5bdb',warn:'#e03131',msg:'#2f9e44'};
+  function winShape(g,a){ var w=g.ww,h=g.hh,x=-w/2,y=-h/2,it=g.it,B='"IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif';   /* 업무 알림창 한 장 */
+    ctx.globalAlpha=a; ctx.save(); ctx.shadowColor='rgba(0,0,0,.5)'; ctx.shadowBlur=16; ctx.shadowOffsetY=6; ctx.fillStyle='#f6f3fa'; rr(x,y,w,h,9); ctx.fill(); ctx.restore();
+    ctx.save(); rr(x,y,w,h,9); ctx.clip(); ctx.fillStyle=BAR[it.k]; ctx.fillRect(x,y,w,22); ctx.restore();
+    ctx.textBaseline='middle'; ctx.textAlign='left'; ctx.fillStyle='#fff'; ctx.font='600 11px '+B; ctx.fillText(it.t,x+10,y+11.5);
+    ctx.textAlign='right'; ctx.font='600 13px '+B; ctx.fillText('×',x+w-9,y+11);
+    ctx.textAlign='left'; ctx.fillStyle='#1d1a2b'; ctx.font='700 14px '+B; ctx.fillText(it.a,x+12,y+38,w-24);
+    ctx.fillStyle='#625c70'; ctx.font='500 12px '+B; ctx.fillText(it.b,x+12,y+56,w-24);
   }
   function drawGhosts(){
     for(var i=0;i<ghosts.length;i++){ var g=ghosts[i];
-      if(g.alive){ var a=Math.max(0,Math.min(1,(now-g.born)/350)); if(a<=0) continue;
-        var gx=g.x+Math.sin(now/900+g.w)*6, gy=g.y+Math.sin(now/650+g.w*2)*5; g.cx=gx; g.cy=gy;
-        ctx.save(); ctx.translate(gx,gy); ghostShape(g.r,a*.95);
-        ctx.globalAlpha=a; ctx.fillStyle='#f6eaef'; ctx.font='600 13px "IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif'; ctx.textAlign='center'; ctx.textBaseline='top'; ctx.fillText(g.label,0,g.r*1.22); ctx.restore();
+      if(g.alive){ var a=Math.max(0,Math.min(1,(now-g.born)/220)); if(a<=0) continue;
+        var gx=g.x+Math.sin(now/900+g.w)*4, gy=g.y+Math.sin(now/650+g.w*2)*4, z=.7+.3*a+(a<1?.12*Math.sin(a*Math.PI):0); g.cx=gx; g.cy=gy;
+        ctx.save(); ctx.translate(gx,gy); ctx.scale(z,z); winShape(g,a); ctx.restore();
       } else if(now-g.die<380){ var p=(now-g.die)/380;
-        for(var sg=-1;sg<=1;sg+=2){ ctx.save(); ctx.translate(g.cx,g.cy); ctx.rotate(g.ang); ctx.beginPath(); ctx.rect(-3*g.r,sg<0?-3*g.r:0,6*g.r,3*g.r); ctx.clip(); ctx.translate(-p*g.r*.5*sg,sg*p*g.r*.9); ctx.rotate(-g.ang); ghostShape(g.r,1-p); ctx.restore() }
+        for(var sg=-1;sg<=1;sg+=2){ ctx.save(); ctx.translate(g.cx,g.cy); ctx.rotate(g.ang); ctx.beginPath(); ctx.rect(-g.ww,sg<0?-g.ww:0,2*g.ww,g.ww); ctx.clip(); ctx.translate(-p*g.r*.5*sg,sg*p*g.r*.9); ctx.rotate(-g.ang); winShape(g,1-p); ctx.restore() }
       }
     }
   }
   function kill(g,ang){ g.alive=false; g.die=now; g.ang=ang; killed++; lastKill=now; var nx=-Math.sin(ang), ny=Math.cos(ang);
     for(var k=0;k<46;k++){ var sd=Math.random()<.5?-1:1, f=rnd(1,7), al=rnd(-3,3); petals.push(petal(g.cx+rnd(-g.r,g.r)*.6,g.cy+rnd(-g.r,g.r)*.6,nx*sd*f+Math.cos(ang)*al,ny*sd*f+Math.sin(ang)*al-rnd(0,3))) }
-    pops.push({x:g.cx,y:g.cy-g.r,t:now,s:g.label+' 타파!'}); buzz(18); leftEl.textContent=killed<ghosts.length?'남은 악귀 '+(ghosts.length-killed):'악귀 전멸'; flash=now; shake=now;
+    pops.push({x:g.cx,y:g.cy-g.hh/2,t:now,s:g.label+' 타파!'}); buzz(18); leftEl.textContent=killed<ghosts.length?'밀린 알림 '+(ghosts.length-killed):'밀린 알림 0'; flash=now; shake=now;
   }
 
   function addSlash(pts,delay){ var len=[0]; for(var i=1;i<pts.length;i++) len.push(len[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])); slashes.push({p:pts,len:len,L:len[len.length-1],fire:now+delay,done:false}) }
@@ -419,7 +425,7 @@ h2{font-family:var(--display);font-weight:800;font-size:27px;line-height:1.25;te
     if(pts.length>720) pts.length=720;
     while(petals.length<pts.length){ var p=petal(rnd(0,W),ground+rnd(0,14),0,0); p.st=1; petals.push(p) }
     for(var k=0;k<petals.length;k++){ var e=petals[k]; if(k<pts.length){ e.air=e.st===0; e.st=2; e.tx=pts[k][0]; e.ty=pts[k][1]; e.d=rnd(0,520); e.R1=rnd(12,W*.2); e.om=rnd(6.5,9.5)/1000; e.x0=null } }
-    killEl.innerHTML='일검에 악귀 '+killed+'마리 타파<br>매화관 이상 무';
+    killEl.innerHTML='일검에 업무 '+killed+'건 타파<br>매화관 이상 무';
   }
   function auto(){ addSlash([[-20,H*.62],[W+20,H*.26]],150); lastInput=now }
 
