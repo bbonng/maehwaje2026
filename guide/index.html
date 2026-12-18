@@ -342,7 +342,11 @@ h2{font-family:var(--display);font-weight:800;font-size:27px;line-height:1.25;te
   var COL=['#ff7592','#e8436a','#ffc2cf','#fff0f3','#c2274b','#ff9db2'];
   var W,H,D=Math.min(window.devicePixelRatio||1,2), ground, raf=0, running=false, seen=false;
   var ghosts=[],petals=[],slashes=[],pops=[],draw=null,phase='',tPhase=0,now=0,last=0,killed=0,lastKill=0,lastInput=0,flash=0,formAt=0,shake=-1e9,ult=false,ultAt=-1e9;
-  function buzz(v){ try{ if(navigator.vibrate) navigator.vibrate(v) }catch(e){} }   /* 진동: 안드로이드만 됨 */
+  /* 진동: 안드로이드는 navigator.vibrate, 아이폰은 숨긴 스위치를 눌러 탭틱을 울리는 우회(iOS 17.4 이상에서만) */
+  var hl=null;
+  function tick(){ try{ if(!hl){ hl=document.createElement('label'); hl.style.display='none'; var i=document.createElement('input'); i.type='checkbox'; i.setAttribute('switch',''); hl.appendChild(i); document.body.appendChild(hl) } hl.click() }catch(e){} }
+  function buzz(v){ try{ if(navigator.vibrate){ navigator.vibrate(v); return } }catch(e){}
+    var n=v&&v.length?Math.ceil(v.length/2):1; for(var k=0;k<n;k++) setTimeout(tick,k*75) }
   function rnd(a,b){return a+Math.random()*(b-a)}
   function stage(s){ if(ov.getAttribute('data-s')!=s) ov.setAttribute('data-s',s) }
   function size(){ W=ov.clientWidth; H=ov.clientHeight; cv.width=W*D; cv.height=H*D; ctx.setTransform(D,0,0,D,0,0); ground=H-Math.max(52,H*0.1) }
@@ -465,7 +469,7 @@ h2{font-family:var(--display);font-weight:800;font-size:27px;line-height:1.25;te
   function up(){ if(!draw) return; var p=draw; draw=null; lastInput=now; if(phase!=='fight') return;
     var L=0; for(var i=1;i<p.length;i++) L+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);
     if(L<26){ var c=p[0]; p=[[c[0]-70,c[1]+32],[c[0]+70,c[1]-32]] }   /* 톡 누르면 짧게 한 번 벤다 */
-    addSlash(p,650) }
+    addSlash(p,650); buzz(12) }
   ov.addEventListener('pointerup',up); ov.addEventListener('pointercancel',up);
   skipEl.addEventListener('click',finish);
   document.addEventListener('keydown',function(e){ if(running&&(e.key==='Enter'||e.key===' '||e.key==='Escape')) finish() });
